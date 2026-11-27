@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="ms" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NONTONDISINI 18+ — Trending Konten</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans & Inter (Jelas & Mudah Dibaca) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            netflixBlack: '#0A0A0A',
+            netflixSurface: '#141414',
+            netflixCard: '#1A1A1A',
+            netflixRed: '#E50914',
+            netflixRedHover: '#F6121D',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #0A0A0A;
+      background-image: radial-gradient(circle at 50% 0%, rgba(229, 9, 20, 0.14) 0%, rgba(10, 10, 10, 0) 55%);
+      color: #FFFFFF;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Poster Vertikal 9:16 Penuh */
+    .vertical-poster {
+      aspect-ratio: 9 / 16;
+      min-height: 520px;
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, box-shadow 0.35s ease;
+    }
+
+    /* Poster Vertikal 9:16 Penuh Pas Skrin Telefon */
+    .vertical-poster {
+      aspect-ratio: 9 / 16;
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, box-shadow 0.35s ease;
+    }
+
+    .vertical-poster:hover,
+    .vertical-poster:active {
+      transform: translateY(-4px);
+      border-color: #E50914;
+      box-shadow: 0 20px 45px -12px rgba(229, 9, 20, 0.35);
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-netflixRed selection:text-white">
+
+  <!-- ===================================================================== -->
+  <!-- 1. STICKY TOP HEADER (max-w-[430px])                                  -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-netflixBlack/95 backdrop-blur-md border-b border-white/10">
+    <!-- Top Navigation Row -->
+    <div class="max-w-[430px] mx-auto px-4 h-14 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2">
+        <span class="font-display font-extrabold text-xl tracking-tight text-netflixRed">
+          NONTONDISINI
+        </span>
+        <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-white/10 border border-white/10 text-neutral-200">
+          18+
+        </span>
+      </a>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN CONTENT                                                          -->
+  <!-- ===================================================================== -->
+  <main class="max-w-[430px] w-full mx-auto px-4 pt-7 pb-16">
+
+    <!-- =================================================================== -->
+    <!-- 2. CLEAN BALANCED HERO (EDITABLE HEADLINE + 3 CLAIMS + PRIMARY CTA) -->
+    <!-- =================================================================== -->
+    <section class="text-center pb-7 border-b border-white/10">
+      <!-- ================================================================= -->
+      <!-- [EDIT HEADLINE DI SINI] - Tukar tajuk utama dalam tag <h1> bawah  -->
+      <!-- ================================================================= -->
+      <h1
+        id="editable-headline"
+        class="font-display font-extrabold text-[32px] sm:text-[38px] text-white leading-[1.15] tracking-tight"
+      >
+        Koleksi Video Indo-Malay Paling Dicari 2026 - Update Baru Setiap Hari
+      </h1>
+      <p class="mt-3 text-sm text-neutral-300 leading-relaxed">
+        Tontonan lepas penat kerja seharian, refreshing otak dengan nonton video hangat ini.
+      </p>
+
+      <!-- 3-Column Symmetrical Equal-Height Claims Grid -->
+      <div class="grid grid-cols-3 gap-2.5 mt-5 items-stretch">
+        <!-- Claim 1 -->
+        <div class="flex flex-col items-center justify-center gap-2 px-2.5 py-3 rounded-2xl bg-netflixSurface border border-white/10 text-center">
+          <div class="w-7 h-7 rounded-full bg-netflixRed/15 border border-netflixRed/30 text-netflixRed flex items-center justify-center shrink-0">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M8 5v14l11-7z" />
+            </svg>
+          </div>
+          <span class="text-[11px] font-semibold text-neutral-100 leading-snug">
+            Tonton Tanpa Ribet
+          </span>
+        </div>
+
+        <!-- Claim 2 -->
+        <div class="flex flex-col items-center justify-center gap-2 px-2.5 py-3 rounded-2xl bg-netflixSurface border border-white/10 text-center">
+          <div class="w-7 h-7 rounded-full bg-netflixRed/15 border border-netflixRed/30 text-netflixRed flex items-center justify-center shrink-0">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <line x1="17" y1="8" x2="22" y2="13" />
+              <line x1="22" y1="8" x2="17" y2="13" />
+            </svg>
+          </div>
+          <span class="text-[11px] font-semibold text-neutral-100 leading-snug">
+            Tak Perlu Daftar Akaun
+          </span>
+        </div>
+
+        <!-- Claim 3 -->
+        <div class="flex flex-col items-center justify-center gap-2 px-2.5 py-3 rounded-2xl bg-netflixSurface border border-white/10 text-center">
+          <div class="w-7 h-7 rounded-full bg-netflixRed/15 border border-netflixRed/30 text-netflixRed flex items-center justify-center shrink-0">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              <polyline points="9 12 11 14 15 10" />
+            </svg>
+          </div>
+          <span class="text-[11px] font-semibold text-neutral-100 leading-snug">
+            100% Tanpa Iklan
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 3. TRENDING KONTEN (10 VERTICAL 9:16 PHOTO POSTERS STACKED)        -->
+    <!-- =================================================================== -->
+    <section id="trending" class="mt-8 scroll-mt-24">
+      <!-- Section Heading -->
+      <div class="flex items-center justify-between mb-4">
+        <div class="flex items-center gap-2.5">
+          <span class="w-1 h-5 rounded-full bg-netflixRed"></span>
+          <h2 class="font-display font-bold text-sm uppercase tracking-[0.16em] text-white">
+            TRENDING KONTEN
+          </h2>
+        </div>
+        <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-netflixRed/15 border border-netflixRed/30 text-netflixRed">
+          TOP 10 HARI INI
+        </span>
+      </div>
+
+      <!-- Vertical Stack of 10 Portrait Posters (9:16) -->
+      <div class="space-y-4">
+
+        <!-- POSTER #1 — Ganti href="" di bawah dengan link tujuan poster 1 -->
+        <!-- GANTI LINK POSTER 1 -->
+        <a
+          href="#harga"
+          aria-label="Trending #1"
+          class="vertical-poster group relative block w-full rounded-2xl overflow-hidden bg-netflixCard border border-white/10"
+        >
+          <img
+            src="https://cdn.phototourl.com/anon/2026-11-27-e4b3d784-09c7-44fd-bfed-abb56aa3c62a.png"
+            onerror="this.onerror=null;this.src='https://placehold.co/540x960/141414/FFFFFF?text=POSTER+1';"
+            alt="Poster Trending 1"
+            class="w-full h-full object-cover"
+          />
+          <div class="absolute top-3 left-3 z-10 w-8 h-8 rounded-lg bg-netflixRed text-white font-display font-extrabold text-sm flex items-center justify-center shadow-lg">
+            1
+          </div>
+        </a>
+
+        <!-- POSTER #2 — Ganti href="" di bawah dengan link tujuan poster 2 -->
+        <!-- GANTI LINK POSTER 2 -->
+        <a
+          href="#harga"
+          aria-label="Trending #2"
+          class="vertical-poster group relative block w-full rounded-2xl overflow-hidden bg-netflixCard border border-white/10"
+        >
+          <img
+            src="https://placehold.co/540x960/1A1A1A/E50914?text=POSTER+2+(9%3A16)"
+            onerror="this.onerror=null;this.src='https://placehold.co/540x960/141414/FFFFFF?text=POSTER+2';"
+            alt="Poster Trending 2"
+            class="w-full h-full object-cover"
+          />
+          <div class="absolute top-3 left-3 z-10 w-8 h-8 rounded-lg bg-netflixRed text-white font-display font-extrabold text-sm flex items-center justify-center shadow-lg">
+            2
+          </div>
+        </a>
+
+        <!-- POSTER #3 — Ganti href="" di bawah dengan link tujuan poster 3 -->
+        <!-- GANTI LINK POSTER 3 -->
+        <a
+          href="#harga"
+          aria-label="Trending #3"
+          class="vertical-poster group relative block w-full rounded-2xl overflow-hidden bg-netflixCard border border-white/10"
+        >
+          <img
+            src="https://placehold.co/540x960/1A1A1A/E50914?text=POSTER+3+(9%3A16)"
+            onerror="this.onerror=null;this.src='https://placehold.co/540x960/141414/FFFFFF?text=POSTER+3';"
+            alt="Poster Trending 3"
+            class="w-full h-full object-cover"
+          />
+          <div class="absolute top-3 left-3 z-10 w-8 h-8 rounded-lg bg-netflixRed text-white font-display font-extrabold text-sm flex items-center justify-center shadow-lg">
+            3
+          </div>
+        </a>
+
+        <!-- POSTER #4 — Ganti href="" di bawah dengan link tujuan poster 4 -->
+        <!-- GANTI LINK POSTER 4 -->
+        <a
+          href="#harga"
+          aria-label="Trending #4"
+          class="vertical-poster group relative block w-full rounded-2xl overflow-hidden bg-netflixCard border border-white/10"
+        >
+          <img
+            src="https://placehold.co/540x960/1A1A1A/E50914?text=POSTER+4+(9%3A16)"
+            onerror="this.onerror=null;this.src='https://placehold.co/540x960/141414/FFFFFF?text=POSTER+4';"
+            alt="Poster Trending 4"
+            class="w-full h-full object-cover"
+          />
+          <div class="absolute top-3 left-3 z-10 w-8 h-8 rounded-lg bg-netflixRed text-white font-display font-extrabold text-sm flex items-center justify-center shadow-lg">
+            4
+          </div>
+        </a>
+
+        <!-- POSTER #5 — Ganti href="" di bawah dengan link tujuan poster 5 -->
+        <!-- GANTI LINK POSTER 5 -->
+        <a
+          href="#harga"
+          aria-label="Trending #5"
+          class="vertical-poster group relative block w-full rounded-2xl overflow-hidden bg-netflixCard border border-white/10"
+        >
+          <img
+            src="https://placehold.co/540x960/1A1A1A/E50914?text=POSTER+5+(9%3A16)"
+            onerror="this.onerror=null;this.src='https://placehold.co/540x960/141414/FFFFFF?text=POSTER+5';"
+            alt="Poster Trending 5"
+            class="w-full h-full object-cover"
+          />
+          <div class="absolute top-3 left-3 z-10 w-8 h-8 rounded-lg bg-netflixRed text-white font-display font-extrabold text-sm flex items-center justify-center shadow-lg">
+            5
+          </div>
+        </a>
+
+        <!-- POSTER #6 — Ganti href="" di bawah dengan link tujuan poster 6 -->
+        <!-- GANTI LINK POSTER 6 -->
+        <a
+          href="#harga"
+          aria-label="Trending #6"
+          class="vertical-poster group relative block w-full rounded-2xl overflow-hidden bg-netflixCard border border-white/10"
+        >
+          <img
+            src="https://placehold.co/540x960/1A1A1A/E50914?text=POSTER+6+(9%3A16)"
+            onerror="this.onerror=null;this.src='https://placehold.co/540x960/141414/FFFFFF?text=POSTER+6';"
+            alt="Poster Trending 6"
+            class="w-full h-full object-cover"
+          />
+          <div class="absolute top-3 left-3 z-10 w-8 h-8 rounded-lg bg-netflixRed text-white font-display font-extrabold text-sm flex items-center justify-center shadow-lg">
+            6
+          </div>
+        </a>
+
+        <!-- POSTER #7 — Ganti href="" di bawah dengan link tujuan poster 7 -->
+        <!-- GANTI LINK POSTER 7 -->
+        <a
+          href="#harga"
+          aria-label="Trending #7"
+          class="vertical-poster group relative block w-full rounded-2xl overflow-hidden bg-netflixCard border border-white/10"
+        >
+          <img
+            src="https://placehold.co/540x960/1A1A1A/E50914?text=POSTER+7+(9%3A16)"
+            onerror="this.onerror=null;this.src='https://placehold.co/540x960/141414/FFFFFF?text=POSTER+7';"
+            alt="Poster Trending 7"
+            class="w-full h-full object-cover"
+          />
+          <div class="absolute top-3 left-3 z-10 w-8 h-8 rounded-lg bg-netflixRed text-white font-display font-extrabold text-sm flex items-center justify-center shadow-lg">
+            7
+          </div>
+        </a>
+
+        <!-- POSTER #8 — Ganti href="" di bawah dengan link tujuan poster 8 -->
+        <!-- GANTI LINK POSTER 8 -->
+        <a
+          href="#harga"
+          aria-label="Trending #8"
+          class="vertical-poster group relative block w-full rounded-2xl overflow-hidden bg-netflixCard border border-white/10"
+        >
+          <img
+            src="https://placehold.co/540x960/1A1A1A/E50914?text=POSTER+8+(9%3A16)"
+            onerror="this.onerror=null;this.src='https://placehold.co/540x960/141414/FFFFFF?text=POSTER+8';"
+            alt="Poster Trending 8"
+            class="w-full h-full object-cover"
+          />
+          <div class="absolute top-3 left-3 z-10 w-8 h-8 rounded-lg bg-netflixRed text-white font-display font-extrabold text-sm flex items-center justify-center shadow-lg">
+            8
+          </div>
+        </a>
+
+        <!-- POSTER #9 — Ganti href="" di bawah dengan link tujuan poster 9 -->
+        <!-- GANTI LINK POSTER 9 -->
+        <a
+          href="#harga"
+          aria-label="Trending #9"
+          class="vertical-poster group relative block w-full rounded-2xl overflow-hidden bg-netflixCard border border-white/10"
+        >
+          <img
+            src="https://placehold.co/540x960/1A1A1A/E50914?text=POSTER+9+(9%3A16)"
+            onerror="this.onerror=null;this.src='https://placehold.co/540x960/141414/FFFFFF?text=POSTER+9';"
+            alt="Poster Trending 9"
+            class="w-full h-full object-cover"
+          />
+          <div class="absolute top-3 left-3 z-10 w-8 h-8 rounded-lg bg-netflixRed text-white font-display font-extrabold text-sm flex items-center justify-center shadow-lg">
+            9
+          </div>
+        </a>
+
+        <!-- POSTER #10 — Ganti href="" di bawah dengan link tujuan poster 10 -->
+        <!-- GANTI LINK POSTER 10 -->
+        <a
+          href="#harga"
+          aria-label="Trending #10"
+          class="vertical-poster group relative block w-full rounded-2xl overflow-hidden bg-netflixCard border border-white/10"
+        >
+          <img
+            src="https://placehold.co/540x960/1A1A1A/E50914?text=POSTER+10+(9%3A16)"
+            onerror="this.onerror=null;this.src='https://placehold.co/540x960/141414/FFFFFF?text=POSTER+10';"
+            alt="Poster Trending 10"
+            class="w-full h-full object-cover"
+          />
+          <div class="absolute top-3 left-3 z-10 w-8 h-8 rounded-lg bg-netflixRed text-white font-display font-extrabold text-sm flex items-center justify-center shadow-lg">
+            10
+          </div>
+        </a>
+
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 4. SINGLE HIGH-URGENCY VIP PRICING CARD (RM 29)                     -->
+    <!-- =================================================================== -->
+    <section id="harga" class="mt-10 scroll-mt-24">
+      <div class="mb-4 text-center space-y-1">
+        <p class="font-display font-extrabold text-sm text-netflixRed tracking-wide">
+          JANGAN LEPASKAN AKSES PREMIUM INI!
+        </p>
+        <p class="text-xs text-neutral-200 leading-relaxed">
+          Hiburan kegemaran anda kini boleh dinikmati dalam satu pakej langganan.
+        </p>
+        <p class="font-display font-bold text-xs text-white tracking-wide">
+          LANGGAN ANDA SEKARANG DI BAWAH INI!
+        </p>
+      </div>
+
+      <div class="rounded-2xl bg-netflixSurface border border-white/15 overflow-hidden shadow-2xl">
+
+        <!-- Integrated Red Urgency Header Strip -->
+        <div class="bg-netflixRed px-5 py-2.5 flex items-center justify-between gap-2 text-white">
+          <div class="flex items-center gap-1.5 text-xs font-bold">
+            <span class="w-2 h-2 rounded-full bg-white animate-pulse"></span>
+            <span>Tinggal <span class="tabular-nums slot-inline">7</span> Slot</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="text-[11px] font-medium text-white/90">Tamat:</span>
+            <span id="cardCountdown" class="px-2 py-0.5 rounded bg-black/35 font-mono text-xs font-bold text-white tabular-nums">14:59</span>
+          </div>
+        </div>
+
+        <div class="p-6">
+          <!-- Plan Header -->
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="font-display font-extrabold text-xl text-white">
+              Pas Akses VIP Penuh
+            </h2>
+            <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-[11px] font-bold text-emerald-400">
+              Jimat 67%
+            </span>
+          </div>
+
+          <!-- Clean Symmetrical Price Display -->
+          <div class="mt-4 pb-5 border-b border-white/10">
+            <div class="text-sm font-medium text-neutral-500 line-through">
+              RM 89
+            </div>
+            <div class="mt-0.5 flex items-center justify-between gap-2">
+              <span class="font-display font-extrabold text-5xl text-white tracking-tight">
+                RM 29
+              </span>
+              <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-[11px] font-semibold text-neutral-200">
+                Sekali Bayar • Akses Penuh
+              </span>
+            </div>
+          </div>
+
+          <!-- Uniformly Spaced Checklist of Benefits -->
+          <ul class="mt-5 space-y-3 text-sm text-neutral-200">
+            <li class="flex items-center gap-3">
+              <span class="w-5 h-5 rounded-full bg-netflixRed/15 border border-netflixRed/30 text-netflixRed flex items-center justify-center text-xs font-bold shrink-0">✓</span>
+              <span>Tonton Tanpa Ribet (Terus Play)</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <span class="w-5 h-5 rounded-full bg-netflixRed/15 border border-netflixRed/30 text-netflixRed flex items-center justify-center text-xs font-bold shrink-0">✓</span>
+              <span>Tak Perlu Daftar Akaun</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <span class="w-5 h-5 rounded-full bg-netflixRed/15 border border-netflixRed/30 text-netflixRed flex items-center justify-center text-xs font-bold shrink-0">✓</span>
+              <span>100% Tanpa Iklan Mengganggu</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <span class="w-5 h-5 rounded-full bg-netflixRed/15 border border-netflixRed/30 text-netflixRed flex items-center justify-center text-xs font-bold shrink-0">✓</span>
+              <span>Kualiti HD &amp; Akses Semua Konten</span>
+            </li>
+          </ul>
+
+          <!-- Direct Order CTA Link to Payment Page -->
+          <a
+            id="mainCtaBtn"
+            href="https://digiverse.orderanku.id/film-digital/bayar"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mt-6 w-full py-4 px-5 rounded-xl bg-netflixRed hover:bg-netflixRedHover text-white font-bold text-sm sm:text-base flex items-center justify-center gap-2 transition cursor-pointer shadow-lg shadow-netflixRed/30"
+          >
+            <span>Pesan Sekarang — RM 29</span>
+            <span aria-hidden="true">→</span>
+          </a>
+
+          <p class="mt-3 text-center text-[11px] text-neutral-400">
+            Pautan akses terus dihantar sebaik sahaja bayaran disahkan
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- 5. MINIMAL TIDY FOOTER                                                -->
+  <!-- ===================================================================== -->
+  <footer class="border-t border-white/10 py-6 px-4 text-center text-xs text-neutral-500">
+    <div class="max-w-[430px] mx-auto">
+      <p>NONTONDISINI 18+ • Hiburan Santai Untuk 18 Tahun Ke Atas Sahaja.</p>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT: URGENCY TIMER                                             -->
+  <!-- ===================================================================== -->
+  <script>
+    const state = {
+      secondsLeft: 14 * 60 + 59,
+      slotsLeft: 7,
+    };
+
+    function formatTime(totalSeconds) {
+      const safe = Math.max(0, totalSeconds);
+      const mins = Math.floor(safe / 60);
+      const secs = safe % 60;
+      return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    }
+
+    function syncUrgencyDisplay() {
+      const formattedTime = formatTime(state.secondsLeft);
+      const topTimer = document.getElementById('topCountdown');
+      const cardTimer = document.getElementById('cardCountdown');
+      if (topTimer) topTimer.textContent = formattedTime;
+      if (cardTimer) cardTimer.textContent = formattedTime;
+
+      const topSlot = document.getElementById('topSlotCount');
+      if (topSlot) topSlot.textContent = String(state.slotsLeft);
+
+      document.querySelectorAll('.slot-inline').forEach((el) => {
+        el.textContent = String(state.slotsLeft);
+      });
+    }
+
+    function startUrgencyTimers() {
+      syncUrgencyDisplay();
+
+      setInterval(() => {
+        state.secondsLeft = state.secondsLeft > 0 ? state.secondsLeft - 1 : 14 * 60 + 59;
+        syncUrgencyDisplay();
+      }, 1000);
+
+      setInterval(() => {
+        if (state.slotsLeft > 3) {
+          state.slotsLeft -= 1;
+          syncUrgencyDisplay();
+        }
+      }, 55000);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      startUrgencyTimers();
+    });
+  </script>
+</body>
+</html>
