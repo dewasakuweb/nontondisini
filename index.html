@@ -34,32 +34,21 @@
 
   <style>
     body {
-      background-color: #0A0A0A;
-      background-image: radial-gradient(circle at 50% 0%, rgba(229, 9, 20, 0.14) 0%, rgba(10, 10, 10, 0) 55%);
+      background-color: #050505;
+      background-image: radial-gradient(circle at 50% 0%, rgba(229, 9, 20, 0.14) 0%, rgba(5, 5, 5, 0) 55%);
       color: #FFFFFF;
       font-family: 'Inter', sans-serif;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Poster Vertikal 9:16 Penuh */
-    .vertical-poster {
-      aspect-ratio: 9 / 16;
-      min-height: 520px;
-      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, box-shadow 0.35s ease;
+    /* Poster Full-Width Edge-to-Edge */
+    .media-poster {
+      transition: opacity 0.25s ease, transform 0.25s ease;
     }
 
-    /* Poster Vertikal 9:16 Penuh Pas Skrin Telefon */
-    .vertical-poster {
-      aspect-ratio: 9 / 16;
-      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, box-shadow 0.35s ease;
-    }
-
-    .vertical-poster:hover,
-    .vertical-poster:active {
-      transform: translateY(-4px);
-      border-color: #E50914;
-      box-shadow: 0 20px 45px -12px rgba(229, 9, 20, 0.35);
+    .media-poster:active {
+      opacity: 0.92;
     }
 
     .tabular-nums {
@@ -72,8 +61,7 @@
   <!-- ===================================================================== -->
   <!-- 1. STICKY TOP HEADER (max-w-[430px])                                  -->
   <!-- ===================================================================== -->
-  <header class="sticky top-0 z-40 bg-netflixBlack/95 backdrop-blur-md border-b border-white/10">
-    <!-- Top Navigation Row -->
+  <header class="sticky top-0 z-40 bg-[#050505]/95 backdrop-blur-md border-b border-white/10">
     <div class="max-w-[430px] mx-auto px-4 h-14 flex items-center justify-between">
       <a href="#" class="flex items-center gap-2">
         <span class="font-display font-extrabold text-xl tracking-tight text-netflixRed">
@@ -89,23 +77,21 @@
   <!-- ===================================================================== -->
   <!-- MAIN CONTENT                                                          -->
   <!-- ===================================================================== -->
-  <main class="max-w-[430px] w-full mx-auto px-4 pt-7 pb-16">
+  <main class="max-w-[430px] w-full mx-auto pt-7 pb-16">
 
     <!-- =================================================================== -->
-    <!-- 2. CLEAN BALANCED HERO (EDITABLE HEADLINE + 3 CLAIMS + PRIMARY CTA) -->
+    <!-- 2. HERO SECTION (HEADLINE, LARGE SUBHEADLINE & 3 CLAIM CARDS)       -->
     <!-- =================================================================== -->
-    <section class="text-center pb-7 border-b border-white/10">
-      <!-- ================================================================= -->
-      <!-- [EDIT HEADLINE DI SINI] - Tukar tajuk utama dalam tag <h1> bawah  -->
-      <!-- ================================================================= -->
+    <section class="px-4 text-center pb-7 border-b border-white/10">
+      <!-- [EDIT HEADLINE DI SINI] -->
       <h1
         id="editable-headline"
         class="font-display font-extrabold text-[32px] sm:text-[38px] text-white leading-[1.15] tracking-tight"
       >
         Koleksi Video Indo-Malay Paling Dicari 2026 - Update Baru Setiap Hari
       </h1>
-      <p class="mt-3 text-sm text-neutral-300 leading-relaxed">
-        Tontonan lepas penat kerja seharian, refreshing otak dengan nonton video hangat ini.
+      <p class="mt-3.5 text-base sm:text-[17px] leading-relaxed font-medium text-zinc-200">
+        Tontonan lepas penat kerja seharian, kasi refreshing otak dengan koleksi video hangat ini.
       </p>
 
       <!-- 3-Column Symmetrical Equal-Height Claims Grid -->
@@ -153,11 +139,31 @@
     </section>
 
     <!-- =================================================================== -->
-    <!-- 3. TRENDING KONTEN (10 VERTICAL 9:16 PHOTO POSTERS STACKED)        -->
+    <!-- AUTO-PLAY VERTICAL VIDEO PREVIEW (FULL-WIDTH 9:16 LIKE POSTERS)     -->
     <!-- =================================================================== -->
-    <section id="trending" class="mt-8 scroll-mt-24">
+    <section aria-label="Pratonton Video Autoplay" class="mt-6 w-full px-0">
+      <div class="relative w-full aspect-[9/16] bg-netflixCard overflow-hidden">
+        <!-- GANTI LINK VIDEO AUTOPLAY DI SINI (Masukkan pautan .mp4 ke dalam src="") -->
+        <video
+          id="autoPreviewVideo"
+          src=""
+          poster="https://placehold.co/540x960/141414/E50914?text=VIDEO+AUTOPLAY+(9%3A16)"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="metadata"
+          class="w-full h-full object-cover block"
+        ></video>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 3. TRENDING KONTEN (5 VERTIKAL 9:16 + 5 HORIZONTAL 16:9 FULL-WIDTH) -->
+    <!-- =================================================================== -->
+    <section id="trending" class="mt-7 scroll-mt-24 px-0">
       <!-- Section Heading -->
-      <div class="flex items-center justify-between mb-4">
+      <div class="px-4 flex items-center justify-between mb-3">
         <div class="flex items-center gap-2.5">
           <span class="w-1 h-5 rounded-full bg-netflixRed"></span>
           <h2 class="font-display font-bold text-sm uppercase tracking-[0.16em] text-white">
@@ -169,205 +175,173 @@
         </span>
       </div>
 
-      <!-- Vertical Stack of 10 Portrait Posters (9:16) -->
-      <div class="space-y-4">
+      <!-- Full-Width Edge-to-Edge Poster Stack (Tight Vertical Spacing) -->
+      <div class="w-full px-0 space-y-1.5">
 
-        <!-- POSTER #1 — Ganti href="" di bawah dengan link tujuan poster 1 -->
-        <!-- GANTI LINK POSTER 1 -->
+        <!-- =============================================================== -->
+        <!-- 5 POSTER VERTIKAL (9:16) DI ATAS                                -->
+        <!-- =============================================================== -->
+
+        <!-- GANTI LINK POSTER VERTIKAL 1 -->
         <a
           href="#harga"
-          aria-label="Trending #1"
-          class="vertical-poster group relative block w-full rounded-2xl overflow-hidden bg-netflixCard border border-white/10"
+          aria-label="Poster Vertikal 1"
+          class="media-poster block w-full aspect-[9/16] overflow-hidden bg-netflixCard"
         >
           <img
-            src="https://cdn.phototourl.com/anon/2026-11-27-e4b3d784-09c7-44fd-bfed-abb56aa3c62a.png"
+            src="https://cdn.phototourl.com/anon/2026-11-28-55c02d90-be33-4df0-aa8c-efa951c3a45c.png"
             onerror="this.onerror=null;this.src='https://placehold.co/540x960/141414/FFFFFF?text=POSTER+1';"
-            alt="Poster Trending 1"
-            class="w-full h-full object-cover"
+            alt="Poster Vertikal 1"
+            class="w-full h-full object-cover block"
           />
-          <div class="absolute top-3 left-3 z-10 w-8 h-8 rounded-lg bg-netflixRed text-white font-display font-extrabold text-sm flex items-center justify-center shadow-lg">
-            1
-          </div>
         </a>
 
-        <!-- POSTER #2 — Ganti href="" di bawah dengan link tujuan poster 2 -->
-        <!-- GANTI LINK POSTER 2 -->
+        <!-- GANTI LINK POSTER VERTIKAL 2 -->
         <a
           href="#harga"
-          aria-label="Trending #2"
-          class="vertical-poster group relative block w-full rounded-2xl overflow-hidden bg-netflixCard border border-white/10"
+          aria-label="Poster Vertikal 2"
+          class="media-poster block w-full aspect-[9/16] overflow-hidden bg-netflixCard"
         >
           <img
-            src="https://cdn.phototourl.com/anon/2026-11-27-64c2a5ac-86fb-4293-b7ca-0706f5e31a0c.png"
+            src="https://cdn.phototourl.com/anon/2026-11-28-9f45a4a6-3d08-4f72-9e12-dce96849aaaf.png"
             onerror="this.onerror=null;this.src='https://placehold.co/540x960/141414/FFFFFF?text=POSTER+2';"
-            alt="Poster Trending 2"
-            class="w-full h-full object-cover"
+            alt="Poster Vertikal 2"
+            class="w-full h-full object-cover block"
           />
-          <div class="absolute top-3 left-3 z-10 w-8 h-8 rounded-lg bg-netflixRed text-white font-display font-extrabold text-sm flex items-center justify-center shadow-lg">
-            2
-          </div>
         </a>
 
-        <!-- POSTER #3 — Ganti href="" di bawah dengan link tujuan poster 3 -->
-        <!-- GANTI LINK POSTER 3 -->
+        <!-- GANTI LINK POSTER VERTIKAL 3 -->
         <a
           href="#harga"
-          aria-label="Trending #3"
-          class="vertical-poster group relative block w-full rounded-2xl overflow-hidden bg-netflixCard border border-white/10"
+          aria-label="Poster Vertikal 3"
+          class="media-poster block w-full aspect-[9/16] overflow-hidden bg-netflixCard"
         >
           <img
-            src="https://placehold.co/540x960/1A1A1A/E50914?text=POSTER+3+(9%3A16)"
+            src="https://cdn.phototourl.com/anon/2026-11-28-1a861bba-0f20-4d8e-be03-c3f9661f2aa6.png"
             onerror="this.onerror=null;this.src='https://placehold.co/540x960/141414/FFFFFF?text=POSTER+3';"
-            alt="Poster Trending 3"
-            class="w-full h-full object-cover"
+            alt="Poster Vertikal 3"
+            class="w-full h-full object-cover block"
           />
-          <div class="absolute top-3 left-3 z-10 w-8 h-8 rounded-lg bg-netflixRed text-white font-display font-extrabold text-sm flex items-center justify-center shadow-lg">
-            3
-          </div>
         </a>
 
-        <!-- POSTER #4 — Ganti href="" di bawah dengan link tujuan poster 4 -->
-        <!-- GANTI LINK POSTER 4 -->
+        <!-- GANTI LINK POSTER VERTIKAL 4 -->
         <a
           href="#harga"
-          aria-label="Trending #4"
-          class="vertical-poster group relative block w-full rounded-2xl overflow-hidden bg-netflixCard border border-white/10"
+          aria-label="Poster Vertikal 4"
+          class="media-poster block w-full aspect-[9/16] overflow-hidden bg-netflixCard"
         >
           <img
-            src="https://placehold.co/540x960/1A1A1A/E50914?text=POSTER+4+(9%3A16)"
+            src="https://cdn.phototourl.com/anon/2026-11-28-8b5cf4a4-38ea-4a49-bac4-50eaad55265b.png"
             onerror="this.onerror=null;this.src='https://placehold.co/540x960/141414/FFFFFF?text=POSTER+4';"
-            alt="Poster Trending 4"
-            class="w-full h-full object-cover"
+            alt="Poster Vertikal 4"
+            class="w-full h-full object-cover block"
           />
-          <div class="absolute top-3 left-3 z-10 w-8 h-8 rounded-lg bg-netflixRed text-white font-display font-extrabold text-sm flex items-center justify-center shadow-lg">
-            4
-          </div>
         </a>
 
-        <!-- POSTER #5 — Ganti href="" di bawah dengan link tujuan poster 5 -->
-        <!-- GANTI LINK POSTER 5 -->
+        <!-- GANTI LINK POSTER VERTIKAL 5 -->
         <a
           href="#harga"
-          aria-label="Trending #5"
-          class="vertical-poster group relative block w-full rounded-2xl overflow-hidden bg-netflixCard border border-white/10"
+          aria-label="Poster Vertikal 5"
+          class="media-poster block w-full aspect-[9/16] overflow-hidden bg-netflixCard"
         >
           <img
-            src="https://placehold.co/540x960/1A1A1A/E50914?text=POSTER+5+(9%3A16)"
+            src="https://cdn.phototourl.com/anon/2026-11-28-18e2a1d1-5371-40cb-9954-308d4f50d9d5.png"
             onerror="this.onerror=null;this.src='https://placehold.co/540x960/141414/FFFFFF?text=POSTER+5';"
-            alt="Poster Trending 5"
-            class="w-full h-full object-cover"
+            alt="Poster Vertikal 5"
+            class="w-full h-full object-cover block"
           />
-          <div class="absolute top-3 left-3 z-10 w-8 h-8 rounded-lg bg-netflixRed text-white font-display font-extrabold text-sm flex items-center justify-center shadow-lg">
-            5
-          </div>
         </a>
 
-        <!-- POSTER #6 — Ganti href="" di bawah dengan link tujuan poster 6 -->
-        <!-- GANTI LINK POSTER 6 -->
+        <!-- =============================================================== -->
+        <!-- 5 POSTER HORIZONTAL (16:9) DI BAWAH                             -->
+        <!-- =============================================================== -->
+
+        <!-- GANTI LINK POSTER HORIZONTAL 6 -->
         <a
           href="#harga"
-          aria-label="Trending #6"
-          class="vertical-poster group relative block w-full rounded-2xl overflow-hidden bg-netflixCard border border-white/10"
+          aria-label="Poster Horizontal 6"
+          class="media-poster block w-full aspect-video overflow-hidden bg-netflixCard"
         >
           <img
-            src="https://placehold.co/540x960/1A1A1A/E50914?text=POSTER+6+(9%3A16)"
-            onerror="this.onerror=null;this.src='https://placehold.co/540x960/141414/FFFFFF?text=POSTER+6';"
-            alt="Poster Trending 6"
-            class="w-full h-full object-cover"
+            src="https://placehold.co/960x540/1A1A1A/E50914?text=POSTER+HORIZONTAL+6+(16%3A9)"
+            onerror="this.onerror=null;this.src='https://placehold.co/960x540/141414/FFFFFF?text=POSTER+6';"
+            alt="Poster Horizontal 6"
+            class="w-full h-full object-cover block"
           />
-          <div class="absolute top-3 left-3 z-10 w-8 h-8 rounded-lg bg-netflixRed text-white font-display font-extrabold text-sm flex items-center justify-center shadow-lg">
-            6
-          </div>
         </a>
 
-        <!-- POSTER #7 — Ganti href="" di bawah dengan link tujuan poster 7 -->
-        <!-- GANTI LINK POSTER 7 -->
+        <!-- GANTI LINK POSTER HORIZONTAL 7 -->
         <a
           href="#harga"
-          aria-label="Trending #7"
-          class="vertical-poster group relative block w-full rounded-2xl overflow-hidden bg-netflixCard border border-white/10"
+          aria-label="Poster Horizontal 7"
+          class="media-poster block w-full aspect-video overflow-hidden bg-netflixCard"
         >
           <img
-            src="https://placehold.co/540x960/1A1A1A/E50914?text=POSTER+7+(9%3A16)"
-            onerror="this.onerror=null;this.src='https://placehold.co/540x960/141414/FFFFFF?text=POSTER+7';"
-            alt="Poster Trending 7"
-            class="w-full h-full object-cover"
+            src="https://placehold.co/960x540/1A1A1A/E50914?text=POSTER+HORIZONTAL+7+(16%3A9)"
+            onerror="this.onerror=null;this.src='https://placehold.co/960x540/141414/FFFFFF?text=POSTER+7';"
+            alt="Poster Horizontal 7"
+            class="w-full h-full object-cover block"
           />
-          <div class="absolute top-3 left-3 z-10 w-8 h-8 rounded-lg bg-netflixRed text-white font-display font-extrabold text-sm flex items-center justify-center shadow-lg">
-            7
-          </div>
         </a>
 
-        <!-- POSTER #8 — Ganti href="" di bawah dengan link tujuan poster 8 -->
-        <!-- GANTI LINK POSTER 8 -->
+        <!-- GANTI LINK POSTER HORIZONTAL 8 -->
         <a
           href="#harga"
-          aria-label="Trending #8"
-          class="vertical-poster group relative block w-full rounded-2xl overflow-hidden bg-netflixCard border border-white/10"
+          aria-label="Poster Horizontal 8"
+          class="media-poster block w-full aspect-video overflow-hidden bg-netflixCard"
         >
           <img
-            src="https://placehold.co/540x960/1A1A1A/E50914?text=POSTER+8+(9%3A16)"
-            onerror="this.onerror=null;this.src='https://placehold.co/540x960/141414/FFFFFF?text=POSTER+8';"
-            alt="Poster Trending 8"
-            class="w-full h-full object-cover"
+            src="https://placehold.co/960x540/1A1A1A/E50914?text=POSTER+HORIZONTAL+8+(16%3A9)"
+            onerror="this.onerror=null;this.src='https://placehold.co/960x540/141414/FFFFFF?text=POSTER+8';"
+            alt="Poster Horizontal 8"
+            class="w-full h-full object-cover block"
           />
-          <div class="absolute top-3 left-3 z-10 w-8 h-8 rounded-lg bg-netflixRed text-white font-display font-extrabold text-sm flex items-center justify-center shadow-lg">
-            8
-          </div>
         </a>
 
-        <!-- POSTER #9 — Ganti href="" di bawah dengan link tujuan poster 9 -->
-        <!-- GANTI LINK POSTER 9 -->
+        <!-- GANTI LINK POSTER HORIZONTAL 9 -->
         <a
           href="#harga"
-          aria-label="Trending #9"
-          class="vertical-poster group relative block w-full rounded-2xl overflow-hidden bg-netflixCard border border-white/10"
+          aria-label="Poster Horizontal 9"
+          class="media-poster block w-full aspect-video overflow-hidden bg-netflixCard"
         >
           <img
-            src="https://placehold.co/540x960/1A1A1A/E50914?text=POSTER+9+(9%3A16)"
-            onerror="this.onerror=null;this.src='https://placehold.co/540x960/141414/FFFFFF?text=POSTER+9';"
-            alt="Poster Trending 9"
-            class="w-full h-full object-cover"
+            src="https://placehold.co/960x540/1A1A1A/E50914?text=POSTER+HORIZONTAL+9+(16%3A9)"
+            onerror="this.onerror=null;this.src='https://placehold.co/960x540/141414/FFFFFF?text=POSTER+9';"
+            alt="Poster Horizontal 9"
+            class="w-full h-full object-cover block"
           />
-          <div class="absolute top-3 left-3 z-10 w-8 h-8 rounded-lg bg-netflixRed text-white font-display font-extrabold text-sm flex items-center justify-center shadow-lg">
-            9
-          </div>
         </a>
 
-        <!-- POSTER #10 — Ganti href="" di bawah dengan link tujuan poster 10 -->
-        <!-- GANTI LINK POSTER 10 -->
+        <!-- GANTI LINK POSTER HORIZONTAL 10 -->
         <a
           href="#harga"
-          aria-label="Trending #10"
-          class="vertical-poster group relative block w-full rounded-2xl overflow-hidden bg-netflixCard border border-white/10"
+          aria-label="Poster Horizontal 10"
+          class="media-poster block w-full aspect-video overflow-hidden bg-netflixCard"
         >
           <img
-            src="https://placehold.co/540x960/1A1A1A/E50914?text=POSTER+10+(9%3A16)"
-            onerror="this.onerror=null;this.src='https://placehold.co/540x960/141414/FFFFFF?text=POSTER+10';"
-            alt="Poster Trending 10"
-            class="w-full h-full object-cover"
+            src="https://placehold.co/960x540/1A1A1A/E50914?text=POSTER+HORIZONTAL+10+(16%3A9)"
+            onerror="this.onerror=null;this.src='https://placehold.co/960x540/141414/FFFFFF?text=POSTER+10';"
+            alt="Poster Horizontal 10"
+            class="w-full h-full object-cover block"
           />
-          <div class="absolute top-3 left-3 z-10 w-8 h-8 rounded-lg bg-netflixRed text-white font-display font-extrabold text-sm flex items-center justify-center shadow-lg">
-            10
-          </div>
         </a>
 
       </div>
     </section>
 
     <!-- =================================================================== -->
-    <!-- 4. SINGLE HIGH-URGENCY VIP PRICING CARD (RM 29)                     -->
+    <!-- 4. SINGLE HIGH-URGENCY VIP PRICING CARD (RM 39)                     -->
     <!-- =================================================================== -->
-    <section id="harga" class="mt-10 scroll-mt-24">
-      <div class="mb-4 text-center space-y-1">
-        <p class="font-display font-extrabold text-sm text-netflixRed tracking-wide">
-          JANGAN LEPASKAN AKSES PREMIUM INI!
+    <section id="harga" class="px-4 mt-10 scroll-mt-24">
+      <div class="mb-5 text-center space-y-2">
+        <p class="font-display font-extrabold text-lg sm:text-xl text-netflixRed leading-snug tracking-wide">
+          JANGAN TERLEPAS AKSES PREMIUM INI!
         </p>
-        <p class="text-xs text-neutral-200 leading-relaxed">
+        <p class="text-base sm:text-lg font-bold text-neutral-100 leading-snug">
           Hiburan kegemaran anda kini boleh dinikmati dalam satu pakej langganan.
         </p>
-        <p class="font-display font-bold text-xs text-white tracking-wide">
-          LANGGAN ANDA SEKARANG DI BAWAH INI!
+        <p class="font-display font-extrabold text-lg sm:text-xl text-white leading-snug tracking-wide">
+          LANGGAN SEKARANG DI BAWAH INI!
         </p>
       </div>
 
@@ -386,24 +360,31 @@
         </div>
 
         <div class="p-6">
+          <!-- Black Friday 1 Tahun Sekali Promo Banner -->
+          <div class="mb-3 px-3 py-1.5 rounded-lg bg-amber-500/15 border border-amber-400/35 text-center">
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-amber-300">
+              SPESIAL DISKAUN BLACK FRIDAY • 1 TAHUN SEKALI
+            </span>
+          </div>
+
           <!-- Plan Header -->
           <div class="flex items-center justify-between gap-2">
             <h2 class="font-display font-extrabold text-xl text-white">
               Pas Akses VIP Penuh
             </h2>
             <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-[11px] font-bold text-emerald-400">
-              Jimat 67%
+              Jimat 70%
             </span>
           </div>
 
           <!-- Clean Symmetrical Price Display -->
           <div class="mt-4 pb-5 border-b border-white/10">
             <div class="text-sm font-medium text-neutral-500 line-through">
-              RM 89
+              RM 129
             </div>
             <div class="mt-0.5 flex items-center justify-between gap-2">
               <span class="font-display font-extrabold text-5xl text-white tracking-tight">
-                RM 29
+                RM 39
               </span>
               <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-[11px] font-semibold text-neutral-200">
                 Sekali Bayar • Akses Penuh
@@ -439,7 +420,7 @@
             rel="noopener noreferrer"
             class="mt-6 w-full py-4 px-5 rounded-xl bg-netflixRed hover:bg-netflixRedHover text-white font-bold text-sm sm:text-base flex items-center justify-center gap-2 transition cursor-pointer shadow-lg shadow-netflixRed/30"
           >
-            <span>Pesan Sekarang — RM 29</span>
+            <span>Pesan Sekarang — RM 39</span>
             <span aria-hidden="true">→</span>
           </a>
 
@@ -508,8 +489,20 @@
       }, 55000);
     }
 
+    function initAutoplayVideo() {
+      const video = document.getElementById('autoPreviewVideo');
+      if (video && video.getAttribute('src')) {
+        video.muted = true;
+        const playPromise = video.play();
+        if (playPromise !== undefined) {
+          playPromise.catch(() => {});
+        }
+      }
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
       startUrgencyTimers();
+      initAutoplayVideo();
     });
   </script>
 </body>
